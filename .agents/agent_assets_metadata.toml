@@ -1,0 +1,73 @@
+uploads = []
+
+[[generated]]
+id = "TsWIyETT47d0Oe-gvtZgq"
+uri = "file://artifacts/cast-and-connect/public/hero-bg.png"
+type = "image"
+title = "Scenic fishing landscape"
+
+[[generated]]
+id = "RPR7TN_TFhzIYuWMz7mq_"
+uri = "file://artifacts/cast-and-connect/public/package-gear.png"
+type = "image"
+title = "Fishing gear and esky"
+
+[[generated]]
+id = "h0DVeXOyqxi5bFJqDYqH8"
+uri = "file://artifacts/cast-and-connect/public/package-guided.png"
+type = "image"
+title = "Fishing guide helping angler"
+
+[[generated]]
+id = "T4h2cD6517fOzZFmdURlH"
+uri = "file://artifacts/cast-and-connect/public/package-family.png"
+type = "image"
+title = "Family fishing by the river"
+
+[[generated]]
+id = "PADRYrNleJjX4pjlE0w0s"
+uri = "file://artifacts/cast-and-connect/public/package-youth.png"
+type = "image"
+title = "Youth learning to fish"
+
+[[generated]]
+id = "CfuLTa_G96VqoaRP8NynF"
+uri = "file://artifacts/cast-and-connect/public/spot-esplanade.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "q3tt6IY5BZuG0IWDYnnFQ"
+uri = "file://artifacts/cast-and-connect/public/spot-palmcove.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "J8yfvFKwep1M4SmwSSkJv"
+uri = "file://artifacts/cast-and-connect/public/spot-trinity.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "qy32gPVtWK16lxwaqzUEN"
+uri = "file://artifacts/cast-and-connect/public/spot-yorkeys.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "2-uL0Byn3fFGG0gz13OYq"
+uri = "file://artifacts/cast-and-connect/public/spot-barron.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "9cEtAFxulOA3jkKUg6XhW"
+uri = "file://artifacts/cast-and-connect/public/spot-machans.png"
+type = "image"
+title = "generated_image"
+
+[[outputs]]
+id = "ZE8M90OUavTcIxtjLrcAX"
+uri = "file://cast-and-connect-codebase.tar.gz"
+type = "unspecified"
+title = "Cast & Connect - Complete Project"

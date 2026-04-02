@@ -1,0 +1,475 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: content
+    description: Site content operations
+  - name: packages
+    description: Tour package operations
+  - name: spots
+    description: Fishing spot operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /content:
+    get:
+      operationId: getSiteContent
+      tags: [content]
+      summary: Get site content
+      description: Returns all editable site content
+      responses:
+        "200":
+          description: Site content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteContent"
+    put:
+      operationId: updateSiteContent
+      tags: [content]
+      summary: Update site content
+      description: Updates all editable site content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSiteContentBody"
+      responses:
+        "200":
+          description: Updated site content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteContent"
+  /packages:
+    get:
+      operationId: listPackages
+      tags: [packages]
+      summary: List all packages
+      description: Returns all tour packages
+      responses:
+        "200":
+          description: List of packages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Package"
+    post:
+      operationId: createPackage
+      tags: [packages]
+      summary: Create a package
+      description: Creates a new tour package
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePackageBody"
+      responses:
+        "201":
+          description: Created package
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Package"
+  /packages/{id}:
+    get:
+      operationId: getPackage
+      tags: [packages]
+      summary: Get a package
+      description: Returns a single tour package
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Package details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Package"
+        "404":
+          description: Package not found
+    patch:
+      operationId: updatePackage
+      tags: [packages]
+      summary: Update a package
+      description: Updates a tour package
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePackageBody"
+      responses:
+        "200":
+          description: Updated package
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Package"
+        "404":
+          description: Package not found
+    delete:
+      operationId: deletePackage
+      tags: [packages]
+      summary: Delete a package
+      description: Deletes a tour package
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Package not found
+  /packages/reorder:
+    put:
+      operationId: reorderPackages
+      tags: [packages]
+      summary: Reorder packages
+      description: Updates the display order of all packages
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReorderPackagesBody"
+      responses:
+        "200":
+          description: Reordered packages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Package"
+  /spots:
+    get:
+      operationId: listSpots
+      tags: [spots]
+      summary: List all spots
+      description: Returns all fishing spots
+      responses:
+        "200":
+          description: List of spots
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Spot"
+  /spots/{id}:
+    patch:
+      operationId: updateSpot
+      tags: [spots]
+      summary: Update a spot
+      description: Updates a fishing spot
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSpotBody"
+      responses:
+        "200":
+          description: Updated spot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Spot"
+        "404":
+          description: Spot not found
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    SiteContent:
+      type: object
+      properties:
+        id:
+          type: integer
+        heroHeading:
+          type: string
+        heroSubtext:
+          type: string
+        heroCtaText:
+          type: string
+        heroImageUrl:
+          type: string
+        aboutHeading:
+          type: string
+        aboutText:
+          type: string
+        contactHeading:
+          type: string
+        contactEmail:
+          type: string
+        contactPhone:
+          type: string
+        footerText:
+          type: string
+        packagesHeading:
+          type: string
+        packagesSubtext:
+          type: string
+        spotsHeading:
+          type: string
+        spotsSubtext:
+          type: string
+        contactBodyText:
+          type: string
+        contactImageUrl:
+          type: string
+        stat1Value:
+          type: string
+        stat1Label:
+          type: string
+        stat2Value:
+          type: string
+        stat2Label:
+          type: string
+        stat3Value:
+          type: string
+        stat3Label:
+          type: string
+        stat4Value:
+          type: string
+        stat4Label:
+          type: string
+      required:
+        - id
+        - heroHeading
+        - heroSubtext
+        - heroCtaText
+        - heroImageUrl
+        - aboutHeading
+        - aboutText
+        - contactHeading
+        - contactEmail
+        - contactPhone
+        - footerText
+        - packagesHeading
+        - packagesSubtext
+        - spotsHeading
+        - spotsSubtext
+        - contactBodyText
+        - contactImageUrl
+        - stat1Value
+        - stat1Label
+        - stat2Value
+        - stat2Label
+        - stat3Value
+        - stat3Label
+        - stat4Value
+        - stat4Label
+    UpdateSiteContentBody:
+      type: object
+      properties:
+        heroHeading:
+          type: string
+        heroSubtext:
+          type: string
+        heroCtaText:
+          type: string
+        heroImageUrl:
+          type: string
+        aboutHeading:
+          type: string
+        aboutText:
+          type: string
+        contactHeading:
+          type: string
+        contactEmail:
+          type: string
+        contactPhone:
+          type: string
+        footerText:
+          type: string
+        packagesHeading:
+          type: string
+        packagesSubtext:
+          type: string
+        spotsHeading:
+          type: string
+        spotsSubtext:
+          type: string
+        contactBodyText:
+          type: string
+        contactImageUrl:
+          type: string
+        stat1Value:
+          type: string
+        stat1Label:
+          type: string
+        stat2Value:
+          type: string
+        stat2Label:
+          type: string
+        stat3Value:
+          type: string
+        stat3Label:
+          type: string
+        stat4Value:
+          type: string
+        stat4Label:
+          type: string
+    Package:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+        duration:
+          type: string
+        imageUrl:
+          type: string
+        sortOrder:
+          type: integer
+      required:
+        - id
+        - title
+        - description
+        - features
+        - duration
+        - imageUrl
+        - sortOrder
+    CreatePackageBody:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+        duration:
+          type: string
+        imageUrl:
+          type: string
+      required:
+        - title
+        - description
+        - features
+        - duration
+        - imageUrl
+    UpdatePackageBody:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+        duration:
+          type: string
+        imageUrl:
+          type: string
+    ReorderPackagesBody:
+      type: object
+      properties:
+        packageIds:
+          type: array
+          items:
+            type: integer
+      required:
+        - packageIds
+    Spot:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        location:
+          type: string
+        description:
+          type: string
+        highlights:
+          type: array
+          items:
+            type: string
+        imageUrl:
+          type: string
+        sortOrder:
+          type: integer
+      required:
+        - id
+        - name
+        - location
+        - description
+        - highlights
+        - imageUrl
+        - sortOrder
+    UpdateSpotBody:
+      type: object
+      properties:
+        name:
+          type: string
+        location:
+          type: string
+        description:
+          type: string
+        highlights:
+          type: array
+          items:
+            type: string
+        imageUrl:
+          type: string

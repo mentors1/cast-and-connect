@@ -282,6 +282,14 @@ components:
           type: string
         stat4Label:
           type: string
+        juniorGuidesHeading:
+          type: string
+        juniorGuidesSubtext:
+          type: string
+        juniorGuidesBody:
+          type: string
+        juniorGuidesCta:
+          type: string
       required:
         - id
         - heroHeading
@@ -308,6 +316,10 @@ components:
         - stat3Label
         - stat4Value
         - stat4Label
+        - juniorGuidesHeading
+        - juniorGuidesSubtext
+        - juniorGuidesBody
+        - juniorGuidesCta
     UpdateSiteContentBody:
       type: object
       properties:
@@ -358,6 +370,14 @@ components:
         stat4Value:
           type: string
         stat4Label:
+          type: string
+        juniorGuidesHeading:
+          type: string
+        juniorGuidesSubtext:
+          type: string
+        juniorGuidesBody:
+          type: string
+        juniorGuidesCta:
           type: string
     Package:
       type: object

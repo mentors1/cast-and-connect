@@ -45,6 +45,10 @@ export const GetSiteContentResponse = zod.object({
   stat3Label: zod.string(),
   stat4Value: zod.string(),
   stat4Label: zod.string(),
+  juniorGuidesHeading: zod.string(),
+  juniorGuidesSubtext: zod.string(),
+  juniorGuidesBody: zod.string(),
+  juniorGuidesCta: zod.string(),
 });
 
 /**
@@ -76,6 +80,10 @@ export const UpdateSiteContentBody = zod.object({
   stat3Label: zod.string().optional(),
   stat4Value: zod.string().optional(),
   stat4Label: zod.string().optional(),
+  juniorGuidesHeading: zod.string().optional(),
+  juniorGuidesSubtext: zod.string().optional(),
+  juniorGuidesBody: zod.string().optional(),
+  juniorGuidesCta: zod.string().optional(),
 });
 
 export const UpdateSiteContentResponse = zod.object({
@@ -104,6 +112,10 @@ export const UpdateSiteContentResponse = zod.object({
   stat3Label: zod.string(),
   stat4Value: zod.string(),
   stat4Label: zod.string(),
+  juniorGuidesHeading: zod.string(),
+  juniorGuidesSubtext: zod.string(),
+  juniorGuidesBody: zod.string(),
+  juniorGuidesCta: zod.string(),
 });
 
 /**

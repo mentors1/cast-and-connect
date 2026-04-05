@@ -31,4 +31,8 @@ export interface UpdateSiteContentBody {
   stat3Label?: string;
   stat4Value?: string;
   stat4Label?: string;
+  juniorGuidesHeading?: string;
+  juniorGuidesSubtext?: string;
+  juniorGuidesBody?: string;
+  juniorGuidesCta?: string;
 }

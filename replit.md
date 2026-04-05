@@ -96,8 +96,9 @@ Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHea
 React + Vite landing page for "Cast & Connect" — a land-based fishing tour company. Single-page static site with:
 - Hero section with generated scenic fishing background
 - 2 tour package cards (Gear & Go, Family Fishing) with uploaded images
-- "Top Fishing Spots in Cairns" section with 4 DB-backed location cards (Cairns Esplanade, Palm Cove, Machans Beach, Yorkeys Knob)
+- "Top Fishing Spots in Cairns" section with DB-backed location cards (Cairns Esplanade, Palm Cove)
 - About section
+- "Become a Junior Guide" section — opportunities for young people (leadership, teamwork, work experience, growth)
 - Contact/booking section with email and phone
 - Sticky header with smooth scroll navigation (Home, Packages, Spots, About)
 - Scroll-triggered animations (Framer Motion)
@@ -136,10 +137,12 @@ React + Vite landing page for "Cast & Connect" — a land-based fishing tour com
 - API: GET/PUT /api/booking-settings
 
 - Content is stored in PostgreSQL database and served via API
-- Database tables: site_content (25 fields), packages, spots, bookings, booking_settings
-- API endpoints: GET/PUT /api/content, GET/POST /api/packages, GET/PATCH/DELETE /api/packages/:id, PUT /api/packages/reorder, GET /api/spots, PATCH /api/spots/:id, POST /api/bookings, GET /api/bookings (admin only)
+- Database tables: site_content (29 fields), packages, spots, bookings, booking_settings
+- API endpoints: GET/PUT /api/content, GET/POST /api/packages, GET/PATCH/DELETE /api/packages/:id, PUT /api/packages/reorder, GET /api/spots, PATCH/DELETE /api/spots/:id, POST /api/bookings, GET /api/bookings (admin only)
 - Auto-seeding: packages and spots tables are seeded with defaults on server startup if empty
 - Admin endpoints: POST /api/admin/login, POST /api/admin/logout, GET /api/admin/status, POST /api/upload
+- Email notifications: when a booking is submitted, an email is sent to jase@thriveconnectaus.com via Gmail SMTP (nodemailer). Config: GMAIL_USER, GMAIL_APP_PASSWORD, NOTIFY_EMAIL env vars. Email module: `artifacts/api-server/src/lib/email.ts`
+- Square payment links: Gear & Go → square.link/u/oqskqvNF, Family Fishing → square.link/u/Dn6Fi4KX
 
 ### `scripts` (`@workspace/scripts`)
 

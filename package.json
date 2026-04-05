@@ -10,6 +10,7 @@
   },
   "private": true,
   "devDependencies": {
+    "@types/nodemailer": "^7.0.11",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2"
   },

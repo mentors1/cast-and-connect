@@ -3,6 +3,7 @@ import { db } from "@workspace/db";
 import { bookingsTable, insertBookingSchema } from "@workspace/db/schema";
 import { desc } from "drizzle-orm";
 import { requireAdmin } from "../middlewares/require-admin";
+import { sendBookingNotification } from "../lib/email";
 
 const router = Router();
 
@@ -14,6 +15,19 @@ router.post("/bookings", async (req, res) => {
   }
 
   const [booking] = await db.insert(bookingsTable).values(parsed.data).returning();
+
+  sendBookingNotification({
+    name: booking.name,
+    email: booking.email,
+    phone: booking.phone,
+    date: booking.date,
+    time: booking.time,
+    packageName: booking.packageName,
+    spotName: booking.spotName,
+    guests: booking.guests,
+    message: booking.message,
+  }).catch(() => {});
+
   res.status(201).json(booking);
 });
 

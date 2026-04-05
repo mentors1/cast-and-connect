@@ -46,4 +46,24 @@ router.patch("/spots/:id", requireAdmin, async (req, res): Promise<void> => {
   res.json(UpdateSpotResponse.parse(spot));
 });
 
+router.delete("/spots/:id", requireAdmin, async (req, res): Promise<void> => {
+  const params = UpdateSpotParams.safeParse(req.params);
+  if (!params.success) {
+    res.status(400).json({ error: params.error.message });
+    return;
+  }
+
+  const [deleted] = await db
+    .delete(spotsTable)
+    .where(eq(spotsTable.id, params.data.id))
+    .returning();
+
+  if (!deleted) {
+    res.status(404).json({ error: "Spot not found" });
+    return;
+  }
+
+  res.json({ success: true });
+});
+
 export default router;

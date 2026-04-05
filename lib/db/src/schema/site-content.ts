@@ -28,6 +28,10 @@ export const siteContentTable = pgTable("site_content", {
   stat3Label: text("stat_3_label").notNull().default("All Gear Provided"),
   stat4Value: text("stat_4_value").notNull().default("Family Friendly"),
   stat4Label: text("stat_4_label").notNull().default("Smiles Guaranteed"),
+  juniorGuidesHeading: text("junior_guides_heading").notNull().default("Become a Junior Guide"),
+  juniorGuidesSubtext: text("junior_guides_subtext").notNull().default("A unique opportunity for young people aged 14-18 to develop real-world skills while enjoying the great outdoors."),
+  juniorGuidesBody: text("junior_guides_body").notNull().default("Our Junior Guides program gives young people the chance to work alongside our experienced guides, learning leadership, teamwork, and collaboration in a hands-on outdoor setting. Whether it's helping set up gear, assisting younger anglers, or learning to read the water, our junior guides gain valuable work experience and life skills they'll carry forever."),
+  juniorGuidesCta: text("junior_guides_cta").notNull().default("Express Interest"),
 });
 
 export const insertSiteContentSchema = createInsertSchema(siteContentTable).omit({ id: true });

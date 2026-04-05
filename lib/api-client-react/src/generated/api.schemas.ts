@@ -35,6 +35,10 @@ export interface SiteContent {
   stat3Label: string;
   stat4Value: string;
   stat4Label: string;
+  juniorGuidesHeading: string;
+  juniorGuidesSubtext: string;
+  juniorGuidesBody: string;
+  juniorGuidesCta: string;
 }
 
 export interface UpdateSiteContentBody {
@@ -62,6 +66,10 @@ export interface UpdateSiteContentBody {
   stat3Label?: string;
   stat4Value?: string;
   stat4Label?: string;
+  juniorGuidesHeading?: string;
+  juniorGuidesSubtext?: string;
+  juniorGuidesBody?: string;
+  juniorGuidesCta?: string;
 }
 
 export interface Package {

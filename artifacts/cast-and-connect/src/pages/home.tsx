@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Phone, Mail, Menu, X, ArrowRight, Clock, Anchor, CheckCircle2, MapPin } from "lucide-react";
+import { Phone, Mail, Menu, X, ArrowRight, Clock, Anchor, CheckCircle2, MapPin, Users, Star, Briefcase, HeartHandshake } from "lucide-react";
 import { useGetSiteContent, useListPackages, useUpdateSiteContent, useUpdatePackage, useListSpots, useUpdateSpot } from "@workspace/api-client-react";
 import { EditableText } from "@/components/inline-admin/editable-text";
 import { EditableImage } from "@/components/inline-admin/editable-image";
@@ -111,6 +111,10 @@ export default function Home() {
   const stat3Label = siteContent?.stat3Label ?? "All Gear Provided";
   const stat4Value = siteContent?.stat4Value ?? "Family Friendly";
   const stat4Label = siteContent?.stat4Label ?? "Smiles Guaranteed";
+  const juniorGuidesHeading = siteContent?.juniorGuidesHeading ?? "Become a Junior Guide";
+  const juniorGuidesSubtext = siteContent?.juniorGuidesSubtext ?? "A unique opportunity for young people aged 14-18 to develop real-world skills while enjoying the great outdoors.";
+  const juniorGuidesBody = siteContent?.juniorGuidesBody ?? "Our Junior Guides program gives young people the chance to work alongside our experienced guides, learning leadership, teamwork, and collaboration in a hands-on outdoor setting.";
+  const juniorGuidesCta = siteContent?.juniorGuidesCta ?? "Express Interest";
 
   const heroHeadingParts = heroHeading.split("\n");
   const firstLine = heroHeadingParts[0] || heroHeading;
@@ -498,6 +502,88 @@ export default function Home() {
                 <EditableText value={stat4Label} onSave={(v) => saveContent("stat4Label", v)} as="div" className="text-sm text-primary uppercase tracking-wider" />
               </div>
             </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section id="junior-guides" className="py-24 md:py-32 bg-background relative">
+        <div className="container mx-auto px-6">
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeIn}
+            className="text-center mb-16"
+          >
+            <EditableText
+              value={juniorGuidesHeading}
+              onSave={(v) => saveContent("juniorGuidesHeading", v)}
+              as="h2"
+              className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4"
+            />
+            <div className="w-24 h-1 bg-primary mx-auto rounded-full mb-6" />
+            <EditableText
+              value={juniorGuidesSubtext}
+              onSave={(v) => saveContent("juniorGuidesSubtext", v)}
+              as="p"
+              className="text-lg text-muted-foreground max-w-2xl mx-auto"
+              multiline
+            />
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={staggerContainer}
+            className="max-w-5xl mx-auto"
+          >
+            <motion.div variants={fadeIn} className="bg-gradient-to-br from-[#0d2b45] to-[#1a4a6e] rounded-3xl overflow-hidden shadow-xl">
+              <div className="p-8 md:p-12">
+                <div className="grid md:grid-cols-2 gap-10 items-center">
+                  <div>
+                    <EditableText
+                      value={juniorGuidesBody}
+                      onSave={(v) => saveContent("juniorGuidesBody", v)}
+                      as="p"
+                      className="text-white/85 text-lg leading-relaxed mb-8"
+                      multiline
+                    />
+                    <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+                      <div className="flex items-center gap-3 mb-2">
+                        <Mail className="w-5 h-5 text-primary shrink-0" />
+                        <span className="text-white/90 text-sm font-medium">Interested? Get in touch!</span>
+                      </div>
+                      <a href="mailto:mentors@thriveconnectaus.com" className="text-primary hover:text-primary/80 transition-colors text-lg font-medium break-all">
+                        mentors@thriveconnectaus.com
+                      </a>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center">
+                      <Users className="w-8 h-8 text-primary mx-auto mb-3" />
+                      <h4 className="text-white font-serif font-bold text-lg mb-1">Leadership</h4>
+                      <p className="text-white/60 text-sm">Build confidence and take initiative</p>
+                    </div>
+                    <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center">
+                      <HeartHandshake className="w-8 h-8 text-primary mx-auto mb-3" />
+                      <h4 className="text-white font-serif font-bold text-lg mb-1">Teamwork</h4>
+                      <p className="text-white/60 text-sm">Collaborate in a real work setting</p>
+                    </div>
+                    <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center">
+                      <Briefcase className="w-8 h-8 text-primary mx-auto mb-3" />
+                      <h4 className="text-white font-serif font-bold text-lg mb-1">Work Experience</h4>
+                      <p className="text-white/60 text-sm">Gain practical hands-on skills</p>
+                    </div>
+                    <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center">
+                      <Star className="w-8 h-8 text-primary mx-auto mb-3" />
+                      <h4 className="text-white font-serif font-bold text-lg mb-1">Growth</h4>
+                      <p className="text-white/60 text-sm">Personal development outdoors</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
